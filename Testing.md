@@ -95,3 +95,18 @@ flatpak install test-auth com.github.cassidyjames.dippi
 The authenticator isn't able to do much or work very well without it's backing API however, so see the next section for how to set that up
 
 ### Setting up the API server
+
+Install deps and run server:
+```
+git clone https://github.com/davidmhewitt/flatpak-auth-api.git
+cd flatpak-auth-api
+python3 -m venv flatpak-auth-venv
+source flatpak-auth-venv/bin/activate
+pip install flask flask-restful flask-sqlalchemy flask-jwt-extended passlib
+FLASK_APP=run.py FLASK_DEBUG=1 flask run
+```
+
+Create a user:
+```
+curl -d '{"username":"test", "password":"test"}' -H "Content-Type: application/json" -X POST http://localhost:5000/registration
+```
