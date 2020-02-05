@@ -61,7 +61,7 @@ export REPO_TOKEN=$(echo -n "secret" | base64 | cargo run --bin gentoken -- --ba
 python flat-manager-client push --publish --token-type=1 $(python flat-manager-client create http://127.0.0.1:8080 stable) test-build/local-repo
 ```
 
-* Add repo to flatpak:
+* Wait a few seconds for the repo to update, then add repo to flatpak:
 
 ```
 flatpak remote-add --user --no-gpg-verify --authenticator-name=io.elementary.FlatpakAuthenticator --authenticator-option=url="http://localhost:5000" test-auth http://localhost:8080/repo/stable
