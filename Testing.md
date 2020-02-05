@@ -60,3 +60,13 @@ cargo run --bin flat-manager
 export REPO_TOKEN=$(echo -n "secret" | base64 | cargo run --bin gentoken -- --base64 --secret-file - --name test)
 python flat-manager-client push --publish --token-type=1 $(python flat-manager-client create http://127.0.0.1:8080 stable) test-build/local-repo
 ```
+
+* Add repo to flatpak:
+
+```
+flatpak remote-add --user --no-gpg-verify --authenticator-name=io.elementary.FlatpakAuthenticator --authenticator-option=url="http://localhost:5000" test-auth http://localhost:8080/repo/stable
+```
+
+We add the repo hosted by `flat-manager` as a flatpak remote and pass in two extra arguments that tell it to communicate with an authenticator on the DBus name `io.elementary.FlatpakAuthenticator` if necessary and to pass the specified `url` option to that authenticator.
+
+Note: it seems to be possible for the remote to override this `url` option. For example, if you add the `http://flatauth.mooo.com:6042/repo/testauth`, it will override the authenticator url option even if you change it.
