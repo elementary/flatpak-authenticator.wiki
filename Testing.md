@@ -70,3 +70,28 @@ flatpak remote-add --user --no-gpg-verify --authenticator-name=io.elementary.Fla
 We add the repo hosted by `flat-manager` as a flatpak remote and pass in two extra arguments that tell it to communicate with an authenticator on the DBus name `io.elementary.FlatpakAuthenticator` if necessary and to pass the specified `url` option to that authenticator.
 
 Note: it seems to be possible for the remote to override this `url` option. For example, if you add the `http://flatauth.mooo.com:6042/repo/testauth`, it will override the authenticator url option even if you change it.
+
+
+### Setting up the authenticator
+```
+git clone https://github.com/elementary/flatpak-authenticator.git -b prototype
+cd flatpak-authenticator
+```
+
+Note, the `master` branch is a (poor) re-implementation of https://github.com/flatpak/flatpak-sample-authenticator in Vala, whereas the `prototype` branch is the work towards making an authenticator that fits elementary's pay what you want goals.
+
+```
+meson build && cd build
+ninja
+G_MESSAGES_DEBUG=all ./io.elementary.flatpak-authenticator
+```
+
+Trying to install the application build and pushed into the `flat-manager` remote as described above should now result in the authenticator being called upon:
+
+```
+flatpak install test-auth com.github.cassidyjames.dippi
+```
+
+The authenticator isn't able to do much or work very well without it's backing API however, so see the next section for how to set that up
+
+### Setting up the API server
