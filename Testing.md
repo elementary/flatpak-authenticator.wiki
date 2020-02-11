@@ -69,7 +69,7 @@ flatpak remote-add --user --no-gpg-verify --authenticator-name=io.elementary.Fla
 
 We add the repo hosted by `flat-manager` as a flatpak remote and pass in two extra arguments that tell it to communicate with an authenticator on the DBus name `io.elementary.FlatpakAuthenticator` if necessary and to pass the specified `url` option to that authenticator.
 
-Note: it seems to be possible for the remote to override this `url` option. For example, if you add the `http://flatauth.mooo.com:6042/repo/testauth`, it will override the authenticator url option even if you change it.
+Note: it seems to be possible for the remote to override this `url` option. For example, if you add the remote `http://flatauth.mooo.com:6042/repo/testauth`, it will override the authenticator url option even if you change it.
 
 
 ### Setting up the authenticator
